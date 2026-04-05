@@ -1,0 +1,19 @@
+{
+  "name": "frajomida/github-smoke-laravel-php",
+  "description": "Smoke test app for Frajomida Laravel/PHP deployment path",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "@php -r \"echo 'composer install smoke ok';\""
+    ]
+  }
+}

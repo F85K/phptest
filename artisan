@@ -1,0 +1,25 @@
+#!/usr/bin/env php
+<?php
+
+$argv = $_SERVER['argv'] ?? [];
+$command = $argv[1] ?? '';
+
+switch ($command) {
+    case 'migrate':
+    case 'migrate:fresh':
+        fwrite(STDOUT, "Migrated: smoke\n");
+        exit(0);
+
+    case 'db:seed':
+        fwrite(STDOUT, "Seeded: smoke\n");
+        exit(0);
+
+    case 'tinker':
+        // Deployment code parses an integer from stdout to determine migration count.
+        fwrite(STDOUT, "0\n");
+        exit(0);
+
+    default:
+        fwrite(STDOUT, "artisan smoke command ok\n");
+        exit(0);
+}
